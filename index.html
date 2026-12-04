@@ -317,7 +317,7 @@ function sparks(x,y,n,color){
 for(let i=0;i<n;i++){const a=Math.random()*6.283,v=80+Math.random()*160;
 particles.push({kind:'spark',x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:.5+Math.random()*.4,color:color});}}
 let shake=0,cpOn=false,lifts=[],springCD=0,fadeIn=0,fwT=0,hiScore=0,hiDirty=false,stompCombo=0;
-let maxLevel=0,startLevel=0,quitArm=0,resultT=0;
+let maxLevel=0,startLevel=0,quitArm=0,resultT=0,padOn=false;
 const RESULT_WAIT=.7;
 const QUIT={x:330,y:450,w:300,h:52};
 try{hiScore=parseInt(localStorage.getItem('mike_hi'),10)||0;maxLevel=parseInt(localStorage.getItem('mike_max'),10)||0;}catch(e){}
@@ -1002,8 +1002,8 @@ if(state==='title'){
 ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,VW,VH);
 text('スーパーミケの大冒険',VW/2,140,54,'center','#ffd93d');
 text('SUPER MIKE no DAIBOUKEN',VW/2,190,18,'center','#fff');
-text(TOUCH?'◀▶: うごく ／ JUMP: ジャンプ ／ RUN: はしる':'←→: うごく ／ SPACE: ジャンプ ／ SHIFT: はしる',VW/2,280,21,'center');
-text(TOUCH?'II: ポーズ ／ ゲーム中の右上の♪: おとON/OFF':'P: ポーズ ／ M: おとON/OFF',VW/2,320,21,'center');
+text(padOn?'十字キー: うごく ／ A: ジャンプ ／ B: はしる':TOUCH?'◀▶: うごく ／ JUMP: ジャンプ ／ RUN: はしる':'←→: うごく ／ SPACE: ジャンプ ／ SHIFT: はしる',VW/2,280,21,'center');
+text(padOn?'START: ポーズ':TOUCH?'II: ポーズ ／ ゲーム中の右上の♪: おとON/OFF':'P: ポーズ ／ M: おとON/OFF',VW/2,320,21,'center');
 text('コインをあつめて ゴールの はたに とびつこう！（高いほど高得点）',VW/2,368,21,'center','#ffe6bf');
 text('HI-SCORE  '+hiScore,VW/2,402,20,'center','#ffd93d');
 if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+' ▶',VW/2,432,22,'center','#ffffff');
@@ -1013,13 +1013,13 @@ return;}
 if(state==='paused'){
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,VW,VH);
 text('ポーズ',VW/2,VH/2-30,50,'center','#ffd93d');
-text(TOUCH?'タップ で さいかい':'P か タップ で さいかい',VW/2,VH/2+30,22,'center');
+text(padOn?'START で さいかい':TOUCH?'タップ で さいかい':'P か タップ で さいかい',VW/2,VH/2+30,22,'center');
 text('ヒント: 旗を通るとやられても途中から再開',VW/2,VH/2+85,18,'center','#cfe8ff');
 text('キノコが出る？ブロックを大きいとき叩くとスター(無敵8秒)',VW/2,VH/2+112,18,'center','#cfe8ff');
-text(TOUCH?'◀▶: いどう   JUMP: ジャンプ   RUN: ダッシュ':'M: おとON/OFF   ←→/AD: いどう   Shift/J: ダッシュ',VW/2,VH/2+139,18,'center','#cfe8ff');
+text(padOn?'十字キー: いどう   A: ジャンプ   B: ダッシュ':TOUCH?'◀▶: いどう   JUMP: ジャンプ   RUN: ダッシュ':'M: おとON/OFF   ←→/AD: いどう   Shift/J: ダッシュ',VW/2,VH/2+139,18,'center','#cfe8ff');
 panel(QUIT.x,QUIT.y,QUIT.w,QUIT.h);
 const armed=quitArm>0;
-text(armed?'もういちど で タイトルへ':TOUCH?'タイトルへ もどる':'タイトルへ もどる (Q)',VW/2,QUIT.y+33,20,'center',armed?'#ff6b6b':'#fff');
+text(armed?'もういちど で タイトルへ':padOn?'タイトルへ もどる (BACK)':TOUCH?'タイトルへ もどる':'タイトルへ もどる (Q)',VW/2,QUIT.y+33,20,'center',armed?'#ff6b6b':'#fff');
 return;}
 if(state==='clear'){
 ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(0,0,VW,VH);
@@ -1143,8 +1143,10 @@ const padPrev={left:false,right:false,jump:false,run:false,start:false,select:fa
 function pollPad(){
 let pads=[];try{pads=navigator.getGamepads?navigator.getGamepads():[];}catch(e){}
 const cur={left:false,right:false,jump:false,run:false,start:false,select:false};
+padOn=false;
 for(const g of pads){
 if(!g||g.mapping!=='standard')continue;
+padOn=true;
 const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),ax=g.axes[0]||0;
 cur.left=cur.left||b(14)||ax<-.4;
 cur.right=cur.right||b(15)||ax>.4;
