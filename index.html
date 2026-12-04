@@ -1069,6 +1069,8 @@ if(state==='dying'&&level&&level.time<=0){panel(VW/2-170,VH/2-70,340,80);text('�
 if(state==='paused'){
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,VW,VH);
 text('ポーズ',VW/2,VH/2-30,50,'center','#ffd93d');
+// いまどこを遊んでいるか
+if(level)text('ステージ '+LEVELS[levelIndex].name+'   ♥'+lives,VW/2,VH/2-95,22,'center','#ffffff');
 text(padOn?'START で さいかい':TOUCH?'タップ で さいかい':'P か タップ で さいかい',VW/2,VH/2+30,22,'center');
 text('ヒント: 旗を通るとやられても途中から再開',VW/2,VH/2+85,18,'center','#cfe8ff');
 text('キノコが出る？ブロックを大きいとき叩くとスター(無敵8秒)',VW/2,VH/2+112,18,'center','#cfe8ff');
