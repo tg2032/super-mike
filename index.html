@@ -1064,6 +1064,8 @@ if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+(loadB
 if(Math.floor(t*2)%2===0)
 text((padOn?'A':'スペース / タップ')+' で スタート',VW/2,478,27,'center','#7dff9a');
 return;}
+// 時間切れでミスしたことが分かるように
+if(state==='dying'&&level&&level.time<=0){panel(VW/2-170,VH/2-70,340,80);text('タイムアップ！',VW/2,VH/2-17,40,'center','#ff6b6b');}
 if(state==='paused'){
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,VW,VH);
 text('ポーズ',VW/2,VH/2-30,50,'center','#ffd93d');
