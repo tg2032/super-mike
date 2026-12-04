@@ -322,7 +322,7 @@ let shake=0,cpOn=false,lifts=[],springCD=0,fadeIn=0,fwT=0,hiScore=0,hiDirty=fals
 let maxLevel=0,startLevel=0,quitArm=0,resultT=0,padOn=false;
 const RESULT_WAIT=.7;
 const QUIT={x:330,y:450,w:300,h:52};
-try{hiScore=parseInt(localStorage.getItem('mike_hi'),10)||0;maxLevel=parseInt(localStorage.getItem('mike_max'),10)||0;}catch(e){}
+try{hiScore=parseInt(localStorage.getItem('mike_hi'),10)||0;maxLevel=parseInt(localStorage.getItem('mike_max'),10)||0;startLevel=Math.max(0,Math.min(maxLevel,parseInt(localStorage.getItem('mike_last'),10)||0));}catch(e){}
 function pickStage(d){
 if(state!=='title')return;
 startLevel=Math.max(0,Math.min(Math.min(maxLevel,LEVELS.length-1),startLevel+d));
@@ -412,6 +412,8 @@ hitless=false;
 state='dying';deathT=fall?1.1:1.9;
 player.vy=fall?0:-650;player.vx=0;
 BGM.next=0;Sfx.die();buzz([80,40,120]);}
+// 開き直しても前回のステージから選べるようにする
+function saveLast(i){try{localStorage.setItem('mike_last',String(i));}catch(e){}}
 function loadLevel(i,keep){
  levelIndex=i;cpOn=false;bossSeen=false;
 level=makeLevel(LEVELS[i]);
@@ -450,10 +452,10 @@ let startHi=0;
 const btKey=i=>'mike_bt'+i+(i===5?'b':'');
 function loadBest(i){let b=BT[i]||0;try{b=Math.max(b,parseInt(localStorage.getItem(btKey(i)),10)||0);}catch(e){}return b;}
 function newRecord(y){if(score>startHi&&Math.floor(t*3)%2===0)text('★ NEW RECORD! ★',VW/2,y,22,'center','#7dff9a');}
-function startGame(){tryFullscreen();startHi=hiScore;score=0;coinsN=0;lives=3;Sfx.start();loadLevel(startLevel);}
+function startGame(){tryFullscreen();startHi=hiScore;score=0;coinsN=0;lives=3;Sfx.start();saveLast(startLevel);loadLevel(startLevel);}
 function nextLevel(){
-if(levelIndex+1>=LEVELS.length){state='win';resultT=0;BGM.next=0;}
- else loadLevel(levelIndex+1,true);}
+if(levelIndex+1>=LEVELS.length){state='win';resultT=0;BGM.next=0;saveLast(0);}
+ else{saveLast(levelIndex+1);loadLevel(levelIndex+1,true);}}
 function startFlag(){
 if(state!=='playing')return;
 state='flag';flagPhase='slide';flagT=0;
