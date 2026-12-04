@@ -1002,8 +1002,8 @@ if(state==='title'){
 ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,VW,VH);
 text('スーパーミケの大冒険',VW/2,140,54,'center','#ffd93d');
 text('SUPER MIKE no DAIBOUKEN',VW/2,190,18,'center','#fff');
-text('PC: ←→ でうごく ／ SPACE ジャンプ ／ SHIFT はしる',VW/2,280,21,'center');
-text('モバイル: 画面下のボタンで うごく・ジャンプ',VW/2,320,21,'center');
+text(TOUCH?'◀▶: うごく ／ JUMP: ジャンプ ／ RUN: はしる':'←→: うごく ／ SPACE: ジャンプ ／ SHIFT: はしる',VW/2,280,21,'center');
+text(TOUCH?'II: ポーズ ／ ゲーム中の右上の♪: おとON/OFF':'P: ポーズ ／ M: おとON/OFF',VW/2,320,21,'center');
 text('コインをあつめて ゴールの はたに とびつこう！（高いほど高得点）',VW/2,368,21,'center','#ffe6bf');
 text('HI-SCORE  '+hiScore,VW/2,402,20,'center','#ffd93d');
 if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+' ▶',VW/2,432,22,'center','#ffffff');
