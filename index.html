@@ -1008,7 +1008,7 @@ text('コインをあつめて ゴールの はたに とびつこう！（高�
 text('HI-SCORE  '+hiScore,VW/2,402,20,'center','#ffd93d');
 if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+' ▶',VW/2,432,22,'center','#ffffff');
 if(Math.floor(t*2)%2===0)
-text('スペース / タップ で スタート',VW/2,478,27,'center','#7dff9a');
+text((padOn?'A':'スペース / タップ')+' で スタート',VW/2,478,27,'center','#7dff9a');
 return;}
 if(state==='paused'){
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,VW,VH);
@@ -1030,7 +1030,7 @@ text('はたボーナス  '+flagBonus+(hitless?'  (ノーダメージ +1500!)':'
 text('スコア  '+score,VW/2,345,26,'center','#7dff9a');
 text('ベスト のこりタイム  '+bestTime+(bestNew?'  ★NEW!':''),VW/2,375,16,'center',bestNew?'#ffd93d':'#cfe8ff');
 if(resultT>=RESULT_WAIT&&Math.floor(t*2)%2===0)
-text(levelIndex+1>=LEVELS.length?'スペース / タップ で けっか':'スペース / タップ で つぎのステージへ',
+text(levelIndex+1>=LEVELS.length?(padOn?'A':'スペース / タップ')+' で けっか':(padOn?'A':'スペース / タップ')+' で つぎのステージへ',
 VW/2,403,20,'center');
 return;}
 if(state==='gameover'){
@@ -1040,7 +1040,7 @@ text('SCORE  '+score,VW/2,300,28,'center');
 text('HI-SCORE  '+hiScore,VW/2,340,20,'center','#ffd93d');
 newRecord(372);
 if(resultT>=RESULT_WAIT&&Math.floor(t*2)%2===0)
-text('スペース / タップ で タイトルへ',VW/2,415,22,'center');
+text((padOn?'A':'スペース / タップ')+' で タイトルへ',VW/2,415,22,'center');
 return;}
 if(state==='win'){
 ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,VW,VH);
@@ -1050,7 +1050,7 @@ text('コイン  '+coinsN,VW/2,330,26,'center');
 text('HI-SCORE  '+hiScore,VW/2,368,20,'center','#ffd93d');
 newRecord(396);
 if(resultT>=RESULT_WAIT&&Math.floor(t*2)%2===0)
-text('スペース / タップ で タイトルへ',VW/2,445,22,'center');}}
+text((padOn?'A':'スペース / タップ')+' で タイトルへ',VW/2,445,22,'center');}}
 function render(){
 ctx.setTransform(RS,0,0,RS,0,0);
 drawSky();drawParallax();
