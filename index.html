@@ -444,6 +444,7 @@ if(req&&!document.fullscreenElement){const r=req.call(el);if(r&&r.catch)r.catch(
 if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
 }catch(e){}}
 let startHi=0;
+function loadBest(i){let b=BT[i]||0;try{b=Math.max(b,parseInt(localStorage.getItem('mike_bt'+i),10)||0);}catch(e){}return b;}
 function newRecord(y){if(score>startHi&&Math.floor(t*3)%2===0)text('★ NEW RECORD! ★',VW/2,y,22,'center','#7dff9a');}
 function startGame(){tryFullscreen();startHi=hiScore;score=0;coinsN=0;lives=3;Sfx.start();loadLevel(startLevel);}
 function nextLevel(){
@@ -462,7 +463,7 @@ if(clearPending)return;
 clearPending=true;
 if(levelIndex+1>maxLevel){maxLevel=Math.min(levelIndex+1,LEVELS.length-1);try{localStorage.setItem('mike_max',String(maxLevel));}catch(e){}}
 timeBonus=level.time*10;
-let bt=BT[levelIndex]||0;try{bt=Math.max(bt,parseInt(localStorage.getItem('mike_bt'+levelIndex),10)||0);}catch(e){}
+let bt=loadBest(levelIndex);
 bestNew=level.time>bt;bestTime=Math.max(bt,level.time);
 BT[levelIndex]=bestTime;
 if(bestNew)try{localStorage.setItem('mike_bt'+levelIndex,String(bestTime));}catch(e){}
@@ -1007,7 +1008,7 @@ text(padOn?'十字キー: うごく ／ A: ジャンプ ／ B: はしる':TOUCH?
 text(padOn?'START: ポーズ':TOUCH?'II: ポーズ ／ ゲーム中の右上の♪: おとON/OFF':'P: ポーズ ／ M: おとON/OFF',VW/2,320,21,'center');
 text('コインをあつめて ゴールの はたに とびつこう！（高いほど高得点）',VW/2,368,21,'center','#ffe6bf');
 text('HI-SCORE  '+hiScore,VW/2,402,20,'center','#ffd93d');
-if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+' ▶',VW/2,432,22,'center','#ffffff');
+if(maxLevel>0)text('◀ ステージ '+LEVELS[startLevel].name.slice(0,3)+(loadBest(startLevel)?'（ベスト のこり'+loadBest(startLevel)+'）':'')+' ▶',VW/2,432,22,'center','#ffffff');
 if(Math.floor(t*2)%2===0)
 text((padOn?'A':'スペース / タップ')+' で スタート',VW/2,478,27,'center','#7dff9a');
 return;}
