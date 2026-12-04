@@ -1097,6 +1097,8 @@ text('HI-SCORE  '+hiScore,VW/2,340,20,'center','#ffd93d');
 newRecord(372);
 if(resultT>=RESULT_WAIT&&Math.floor(t*2)%2===0)
 text((padOn?'A':'スペース / タップ')+' で タイトルへ',VW/2,415,22,'center');
+// やめたステージから再開できることを伝える
+text('つぎは ステージ '+LEVELS[levelIndex].name.slice(0,3)+' から はじめられるよ',VW/2,455,18,'center','#cfe8ff');
 return;}
 if(state==='win'){
 ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,VW,VH);
