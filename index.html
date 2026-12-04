@@ -398,6 +398,7 @@ const oh=player.h;
 player.big=false;player.h=34;player.w=26;
 player.y+=oh-player.h;player.x+=2;player.invuln=1.5;hitless=false;}
 const TOUCH=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const CALM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 function buzz(n){try{if(TOUCH&&navigator.vibrate&&!Sfx.muted)navigator.vibrate(n);}catch(e){}}
 function hurt(){
 if(state!=='playing'||player.invuln>0)return;
@@ -1054,7 +1055,7 @@ text((padOn?'A':'スペース / タップ')+' で タイトルへ',VW/2,445,22,'
 function render(){
 ctx.setTransform(RS,0,0,RS,0,0);
 drawSky();drawParallax();
-ctx.save();{const sh=state==='playing'&&shake>0?shake*14:0;ctx.translate(-Math.round(cam.x)+(Math.random()-.5)*sh,(Math.random()-.5)*sh);}
+ctx.save();{const sh=state==='playing'&&shake>0&&!CALM.matches?shake*14:0;ctx.translate(-Math.round(cam.x)+(Math.random()-.5)*sh,(Math.random()-.5)*sh);}
 if(level){
 drawCastle();
 drawTiles();
